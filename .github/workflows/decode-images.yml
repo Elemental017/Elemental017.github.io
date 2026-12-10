@@ -24,15 +24,23 @@ jobs:
             base64 -d gameday-26/invite.jpg.b64 > gameday-26/invite.jpg
           fi
           rm -f gameday-26/*.b64
-          file gameday-26/*.jpg
-      - name: Commit decoded images
+      - name: Decode base64 calendar file (preserves CRLF)
+        run: |
+          set -e
+          if [ -f cal/gameday-26.ics.b64 ]; then
+            base64 -d cal/gameday-26.ics.b64 > gameday-26/gameday-26.ics
+            rm -f cal/gameday-26.ics.b64
+            rmdir cal 2>/dev/null || true
+          fi
+          file gameday-26/*
+      - name: Commit decoded files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A gameday-26
+          git add -A
           if git diff --cached --quiet; then
             echo "Nothing to commit"
             exit 0
           fi
-          git commit -m "Decode GameDay 26 images from base64"
+          git commit -m "Decode GameDay 26 binary files from base64"
           git push origin HEAD:main
