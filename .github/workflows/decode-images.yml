@@ -3,8 +3,7 @@ name: Decode images
 on:
   push:
     branches: [main]
-    paths:
-      - 'gameday-26/*.b64'
+  workflow_dispatch:
 
 permissions:
   contents: write
