@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fa">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Sentinel · Client preview</title>
+<style>:root{color-scheme:light;--ink:#10293f;--teal:#086256;--mint:#e3f3ef;--sub:#516374;--line:#dfe6eb;--bg:#f5f7fa;--copper:#8f471d}
+*{box-sizing:border-box}
+body{margin:0;background:#e8eef1;color:var(--ink);font:1rem/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.phone{max-width:500px;margin:auto;background:var(--bg);box-shadow:0 0 60px #152f4614;min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(95px + env(safe-area-inset-bottom))}
+header,.row,.line,.btn{display:flex;align-items:center;gap:11px}
+header{height:73px;gap:8px}
+header strong{font:700 1.64rem Georgia,serif;letter-spacing:-1px}
+header .join{margin-left:auto;color:var(--copper);background:#fbeeda;border:1px solid #f0d5b4;border-radius:30px;padding:5px 11px;font-size:.83rem;font-weight:650}
+button{font:inherit;cursor:pointer;background:transparent;color:var(--teal);border:0;font-weight:650;padding:0;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #3081bb;outline-offset:2px}
+button:active{opacity:.75}
+main{display:grid;gap:14px;outline:none}
+h1,h2,p{margin:0}
+h1{font:bold 2rem/1.1 Georgia,serif;letter-spacing:-1px}
+h2,.heading{font-size:1.18rem;line-height:1.25;letter-spacing:-.5px;font-weight:700}
+small,.sub,footer{color:var(--sub);font-size:.895rem;font-weight:450}
+p{margin:7px 0 0}
+.label{font-size:.76rem;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:var(--teal)}
+.hero{border-radius:22px;color:white;padding:19px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:157px;gap:11px;background:linear-gradient(95deg,#0d253bee 2%,#10293fb8 32%,#10293f00 76%),linear-gradient(0deg,#11263a88,transparent 65%),url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDgwIDE3MCIgd2lkdGg9IjEwODAiIGhlaWdodD0iMTcwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIwIiB5Mj0iMSI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMzY1MTZiIi8+PHN0b3Agb2Zmc2V0PSIuMzMiIHN0b3AtY29sb3I9IiM4Zjg0OTAiLz48c3RvcCBvZmZzZXQ9Ii41OSIgc3RvcC1jb2xvcj0iI2M4OTE3NyIvPjxzdG9wIG9mZnNldD0iLjgzIiBzdG9wLWNvbG9yPSIjZTRhYzdjIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjeD0iODQwIiBjeT0iODUiIHI9IjI3MCIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgwIDUzLjU1KSBzY2FsZSgxIC4zNykiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmY2I4MyIvPjxzdG9wIG9mZnNldD0iLjMzIiBzdG9wLWNvbG9yPSIjZmZiNzZkIiBzdG9wLW9wYWNpdHk9Ii43OSIvPjxzdG9wIG9mZnNldD0iLjcxIiBzdG9wLWNvbG9yPSIjZmY5NjVmIiBzdG9wLW9wYWNpdHk9Ii4zNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmODc1MCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgPC9yYWRpYWxHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InN1biIgeDI9IjAiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmU0YWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmQwOGYiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0icm9jayIgeDI9Ii4xOCIgeTI9IjEiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iIzU3NDk1MSIvPjxzdG9wIG9mZnNldD0iLjciIHN0b3AtY29sb3I9IiMzMzNkNTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYzNiNTAiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0ibGlnaHQiIHgyPSIwIiB5Mj0iMSI+CiAgICA8c3RvcCBzdG9wLWNvbG9yPSIjY2M4MjYxIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzk2NWY1MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzczNTU2MCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJ2ZWlsIj4KICAgIDxzdG9wIG9mZnNldD0iLjM5IiBzdG9wLWNvbG9yPSIjMTEyNjNhIi8+PHN0b3Agb2Zmc2V0PSIuNDMiIHN0b3AtY29sb3I9IiMxMTI2M2EiIHN0b3Atb3BhY2l0eT0iLjk4Ii8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxMTI2M2EiIHN0b3Atb3BhY2l0eT0iLjcxIi8+PHN0b3Agb2Zmc2V0PSIuNjUiIHN0b3AtY29sb3I9IiMxMTI2M2EiIHN0b3Atb3BhY2l0eT0iLjE1Ii8+PHN0b3Agb2Zmc2V0PSIuNzYiIHN0b3AtY29sb3I9IiMxMTI2M2EiIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwSDEwODBWMTcwSDB6Ii8+CjxwYXRoIGZpbGw9InVybCgjZ2xvdykiIGQ9Ik0wIDBIMTA4MFYxNzBIMHoiLz4KPGcgZmlsbD0iI2ZmYzc5MSIgb3BhY2l0eT0iLjQyIj4KICA8cGF0aCBkPSJNNTQxIDQ3bDc3LTUgMTIgMSAyOC0yIDYgMSA1NS0xLTI3IDItNCAyek03MTUgMzFsNDMtMyAxMyAxIDI0LTEtMjggMnpNODc1IDIzbDI5LTIgMzcgMS03IDF6TTkyNSA0M2w1NC0zIDExLTMgMjIgMSAxNi00IDUyLTJ2OGwtNjAgMi0xMCAxek04OTAgNDhsNzktMy0yOSAzek02ODcgNjJsNzAtNC04IDIgMzEgMXoiLz4KICA8cGF0aCBkPSJNODk1IDY5bDM1LTUgMTAgMSAzMi0yLTEwIDIgNjMtMi01MSA0ek0xMDA1IDU2bDQ2LTQgMjkgMXYyeiIvPgo8L2c+CjxjaXJjbGUgZmlsbD0idXJsKCNzdW4pIiBjeD0iODQwIiBjeT0iNzgiIHI9IjQzIi8+CjxwYXRoIGZpbGw9IiNmZmM5OGYiIG9wYWNpdHk9Ii43NiIgZD0iTTcyMiA3OGw1OC00IDE5IDEgMTcgMnpNODYyIDY4bDQ5LTEgMjkgMS01OSAxek03NDAgODRsNTYtMyAxMSAxIDI2IDF6Ii8+CjwhLS0gQmV5b25kIHRoZSBzYWRkbGUgLS0+CjxwYXRoIGZpbGw9IiNhNTZkNjMiIGQ9Ik0zOTggOTdsNzAtOSAzNS05IDEyIDMgMjAtNiAzMiA2IDE3LTggMTE2IDE3IDMyIDEgMTAtNCA0IDEgMTAtNCA2IDEgMTctNiA1IDEgOSA2IDkgMSA2IDMgOSAyIDgtMSA3IDIgNS0zIDYgMSAxMi01IDQgMSAxMS03IDQgMSA5LTggNSAxIDMtMiA4IDUgNC0xIDEwIDYgOS0xIDI1LTExIDMgMSA0LTMgOCA0IDgtMSAxMiA3IDEwIDEgNy0zIDEwIDEgMTItNSA4IDEgMjItOSAyMiA0IDctNCAxNCAxdjEwMEgzOTh6Ii8+CjxwYXRoIGZpbGw9IiM4NDVkNjAiIGQ9Ik02NzEgMTA1bDgyLTEwIDkgMSAxNy0zIDExIDQgMTEtMSA2IDQgOC0xIDE5IDcgOS0zIDUgMSAyMC04IDggMSA3LTQgNSAxIDEwLTUgMTQgMyAxMy02IDE0IDMgMjYtOSA1IDEgNi0zIDExIDMgMTUtMiAxMy03IDggMiAyMS05IDkgMiA5LTYgMTggMXYxMDhINjcxeiIvPgo8cGF0aCBmaWxsPSIjNjI1MzY0IiBkPSJNNzcwIDEyOGw1NS0xMyAxOC0yIDEzLTYgOCAxIDUtMiA3IDEgMTMtNSA3IDEgMTktNiAxNSAyIDE2LTkgNiAxIDEwLTUgNyAzIDgtMSAxMCAxIDE2LTEgMTItNiA4IDIgMTktOCA5IDEgMTMtMTAgNSAxIDExLTV2MTA3SDc3MHoiLz4KPCEtLSBMYXllcmVkIHNhbmRzdG9uZSBhbmQgZ3Jhbml0ZSAtLT4KPHBhdGggZmlsbD0idXJsKCNyb2NrKSIgZD0iTTM0NCAxMzBsMTE2LTI5IDMxLTIgMTctNiA4IDEgMTMtMTIgNy0zIDctMTEgMy0xMSA3LTMgMy02IDExLTEgNCA1IDQgMSA0IDE1IDUgMiAyLTggNi00IDIgMSA1LTYgNSAxIDMgOCA0IDIgMyA5IDggNCA4LTUgNSAxIDQtNiAxMS00IDExLTE0IDYtMyA2LTggOC0xIDYtNiA4LTEgNSAzIDctMSAxMSAxMSA1IDEgMyA3IDQgMiA0IDkgNiAxIDggNyA3IDEgMTAgOCA2LTEgNSA2IDkgMyA1IDYgNyAxIDE0IDkgMTIgMiA5IDUgMjggNSAxNyAxMCA0MiA3IDU4IDM4SDM0NHoiLz4KPHBhdGggZmlsbD0iIzI0Mzc0YiIgZD0iTTQ5NCAxMTlsNDEtMjMgMTYtMTIgMTEtMjUtNCAyMy0xNCAxOSAxNy0xMCAxMS0xMi01IDE5IDktNCAxNy0yMy03IDE5LTEwIDExLTYgOCAzMC0xNiA5LTYgMjQtMSAxNC0xMiA5LTEgMTgtMTkgMTAtNCA2LTEyLTEgMTMtMTQgMjAtNyAyLTExIDE0LTE4IDgtOCAxMSAxNS03IDEzLTMgOC03IDEzLTQgMTAtMTUgNS0yLTMgMTctMjQgMjYgMzUtMTUgMTYtMSA4IDQgMTUgMSAyNiAxNCAzMyA1IDE4IDEyIDIwIDE3SDQ3NnoiLz4KPHBhdGggZmlsbD0idXJsKCNsaWdodCkiIGQ9Ik01NDYgNTdsNy0zIDMtNiAxMS0xIDQgNSA0IDEgNCAxNSA1IDIgMi04IDYtNCAyIDEgNS02IDUgMSAzIDggNCAyIDMgOSA4IDQtNSA0LTgtNS00LTktNC00LTEgOC01IDUgMS0xMi00IDEtNiAxMC05IDggMi0xMC01LTMtMy05LTMgNy0yLTE0LTgtMS03IDUtOCAxM3pNNjIwIDgwbDEwLTggNSAxIDQtNiAxMS00IDExLTE0IDYtMyA2LTggOC0xIDYtNiA4LTEgNSAzIDctMSAxMSAxMSA1IDEgMyA3IDQgMiA0IDkgNiAxIDggNyA3IDEgMTAgOCA2LTEgNSA2IDkgMyA1IDYgNyAxIDE0IDkgMTIgMiA5IDUgMjggNS0zMS0yLTE1LTYtMTctMy0xMS04LTE1LTMtMjItMTEtMTUtMTMgOCAxMyA5IDctMTEtMy0xMS0xMC01LTEwLTctNS00LTE1LTUtMy0xLTYtNSAyLTItMy04IDEtOCA4LTEwIDEtNiA3LTggMi05IDEyLTkgMi00IDUtNy0xeiIvPgo8cGF0aCBmaWxsPSIjOWY2NDU3IiBkPSJNNjk1IDQzbDUgMyA2IDggMyA5IDcgNyA0IDExIDEwIDYtMTEtNC0xMS0xMi01LTExLTctNC00IDZ6TTY4MyA1NGwtNCAxMC0xMyA3IDQtN3pNNzM4IDg4bDEwIDQgMTkgMTQtMTMtNXpNNTkwIDg3bDEwLTExLTMgMTAtOCA0ek02MjEgODhsMTAtNiAxMS0xLTcgNHoiLz4KPHBhdGggZmlsbD0iI2VkYWI3MSIgb3BhY2l0eT0iLjciIGQ9Ik02ODIgMzZsNS01IDgtMSA1IDMgNy0xIDExIDExIDUgMSAyIDYtOS02LTEwLTgtNiAxLTYtNHpNNzMwIDU2bDQgNiA2IDEgNSA1LTEyLTR6TTY1MCA2M2wxMS0xNCA2LTMtNSA2ek03NjEgODBsOS0yIDUgNi01LTN6Ii8+CjxwYXRoIGZpbGw9IiNkNDg4NWIiIG9wYWNpdHk9Ii42MiIgZD0iTTczMyA2NGw2IDMgNCA2IDEyIDMgNCA2LTgtNi04LTF6TTY0MyA3Nmw5LTcgNS0xLTMgNHpNNjgzIDQ3bDYtOS00IDgtMTAgN3pNNjkxIDU5bDQtMTUgMiA4ek03MDkgNDVsNiAzIDMgOS0zLTMtMi01ek02OTcgNTlsNSA2IDIgOC02LTh6TTcxMCA2OWw2IDMgMiA2ek03NDIgOTBsNiAyIDUgNnpNNzgzIDk4bDExIDQgNyA1LTktM3pNNzcyIDkzbDkgMy02LTF6TTYxNCA3NmwtNS0zLTQtOSA0IDF6TTU0NiA2Mmw2LTYtNCAxMHpNNTYzIDU1bDQtNC0xIDEweiIvPgo8cGF0aCBmaWxsPSIjMTQyZDQ0IiBvcGFjaXR5PSIuNTMiIGQ9Ik02MjcgMTA3bDIzLTkgMTAtMSAxNS00IDgtMTItMTEgOS0xMyA0LTExIDF6TTcxOCA5NmwtMjEtMTUtOSAxMyAxMC02IDggMiA0IDV6TTc0MSAxMDJsLTIwLTktNi02IDExIDR6TTcxMSA2M2wzIDcgMi01LTMtNHpNNzAwIDQxbDUgNCAzIDYtMy04LTQtM3pNNTc1IDExMGwyOS0xNSAxNS00IDctNi0yNSA4ek02NzMgNzlsMTctMTQtNC05LTggMTZ6Ii8+CjxwYXRoIGZpbGw9IiNhZDc1NjUiIG9wYWNpdHk9Ii40OCIgZD0iTTY0OCA5Mmw2LTEwIDQtMSA2LTctNCA4ek02OTkgNzRsOSA3LTYtMS02LTEwek03MTQgODFsMTEgMTAtOS00ek03NTUgODdsMTcgMTEgNiAxLTExLTl6TTcwNiA0MGwzIDUgNiA1LTItNnpNNTgzIDg5bDYtMTEtMSA2ek01ODggOTFsOS01LTIgM3pNNTk3IDgybDgtMTItMyA5ek01NjIgNzlsNi0xMSAxIDZ6Ii8+CjwhLS0gRm9vdGhpbGxzIC0tPgo8cGF0aCBmaWxsPSIjNDI0MzU4IiBkPSJNNjMwIDEyNWwzOS05IDEwLTQgMjYtNiAxMSAxIDExLTQgMjEgMyAxNSA1IDgtMSAxNSA2IDIyIDIgMjYgNyAzMS0yIDE4LTkgMTMgMSA5LTQgMTctMyAyMC03IDEwIDEgMTgtNCA3IDIgMTQtNiA5IDEgNi0zIDI0IDEgMTYtNiA5IDEgMTAtNSA3IDIgOC00djg5SDYxMnoiLz4KPHBhdGggZmlsbD0iIzMwM2I1MCIgZD0iTTQ3MiAxMTdsNzctNCAyMC05IDIzLTQgMTMtNSAxNyA2IDktMiAxNiA1IDIxIDIgMjQgOSAxNiAxIDQwIDEwIDY0IDggNDYtNyAxMiAxIDEzLTQgMzEtNSAxMi02IDEzLTEgMTctNSAyMSAyIDEyLTUgMjYtNCA2LTMgMjYgNSAzMy02djc0SDQ3MnoiLz4KPHBhdGggZmlsbD0iIzFkMzE0NiIgZD0iTTMyMSAxMDdsMTU0IDEgMzEgOCAyMi0xIDQ2IDExIDU4IDggMjQgMSAzMiA3IDUzIDQgNDctNCA0MS04IDQ0LTEgMjYtNiA0OS03IDQ0LTkgMjMgMSAxNy04IDExIDEgMTktOSAxOC00djc4SDMyMXoiLz4KPHBhdGggZmlsbD0iIzEyMjgzYyIgZD0iTTMzMCAxMTZsMTY4IDkgMTMgMyAyMC0yIDEwIDIgMy0yIDQgMiA2LTEgMjUgOSA5LTEgMTAgNCA5LTEgMTMgNCAzMSAzIDExIDQgNDYgNSA1NiA4IDY2LTggNTEtMTAgMTQgMSAyNi02IDI0LTIgMTgtNyAzOC04IDM2IDEgNDMtMTB2NTdIMzMweiIvPgo8cGF0aCBmaWxsPSIjYmQ4MjZiIiBvcGFjaXR5PSIuMTYiIGQ9Ik02OTUgMTA2bDExLTEgMTAgMiAxMS00IDIxIDMgMTUgNSA4LTEgMTUgNiAyMiAyIDI2IDctMzQtNS0xNy0yLTExLTQtOSAxLTE0LTUtMTEgMS0xMC01LTcgM3pNNjI4IDEwMGw5IDEgOCAzIDcgMSAxNSAyIDEyIDUtMTUtMy0yMC0yek04MjkgMTI3bDIyLTMgMTgtMyAxNS02IDcgMS0xMiAyLTEwIDV6TTkxNSAxMDlsMjUtNyA5IDMtOS0xeiIvPgo8cGF0aCBmaWxsPSIjMWQzMTQ2IiBkPSJNNTI4IDExOWwyMi0zIDgtMiA2IDIgNC0yIDE2IDUgMTItMSA5IDUgMTAtMSAxNSA0IDktMSAyMSAzIDggNCAxOCAyIDEwIDUgMzIgMiAzMyA1IDM0LTEtMTAgNkg1Mjl6TTc4OCAxNDJsMzMtNyAxOC0xIDE2LTQgMTIgMiAxNi01IDYgMSA5LTQgMTcgMSAxNi02IDggMiAxMS0zdjIyeiIvPgo8cGF0aCBmaWxsPSIjMTIyODNjIiBkPSJNNTA4IDEyN2w4LTMgNCAxIDQtMyA1IDIgMi0yIDYgMSA1IDMgNS0xIDExIDQgNy0xIDIgMiA3IDEgNCAzIDEwLTEgMi0yIDUgMiA2LTMgNyAzIDEzIDIgMyAyIDYtMSA0IDMgMTIgMSA0IDIgNi0xIDkgMiA1IDMgNy0xIDE4IDQgMTEgMSAyMiA2IDE4IDEgMTUgMyAzMS0yIDM2IDhINTA1ek04NjEgMTQ0bDgtNCA0IDEgNC0yIDYgMyA4LTIgNC00IDggMiAxMi0zIDQtMiAzIDEgMy0yIDYgMSA1LTMgNi0xIDUtMiA3IDIgNy00IDE0LTEgNyA0LTE4IDExeiIvPgo8IS0tIFNhZ3Vhcm9zIC0tPgo8ZyBmaWxsPSIjMGMyMDMxIj4KPHBhdGggZD0iTTk4MSAxMzhjLjktMTMgMS0yMiAxLTM2LTEwIDAtMTQtNS0xNC0xNnYtOWMwLTQgNC44LTUgNS0uNWwuNCAxM3EuNSA2LjYgOC41IDYuNGwuMy0zN2MuMS01LjggNi44LTYgNyAuM2wuMiAyNC43cTcuNi4zIDgtNi41bC40LTEwLjRjLjItNCA1LTQuMyA1LS4xbC0uMyAxMS42Yy0uMiA3LjctNC42IDExLjMtMTMgMTEuOGwtLjIgMjEuM3E1LS4zIDUuMy01LjFsLjQtNi44Yy4yLTMuMyAzLjktMy4zIDMuOSAwdjYuOXEwIDkuNC05LjYgMTBsLjUgMjEuNHoiLz4KPHBhdGggZD0iTTEwNDAgMTI1bC4zLTI1cS04IDAtOC05di01YzAtMyAzLjQtMyAzLjQgMGwuMSA1LjZxMCA0LjUgNC41IDQuM2wuMi0xN3EuMS00LjMgMi40LTQuMyAyLjYgMCAyLjUgNC4zbC4yIDI2cTYuOC40IDctNmwuMy0xMHEwLTMuNSAzLjctMS42bC4yIDEwLjFxLjEgMTEtMTEuMiAxMS43bC40IDE2eiIvPgo8cGF0aCBkPSJNOTA3IDE1MGwuMS0xNC42cS02IC4yLTYtNS43di01cTEtMi4xIDIuMiAwbC4zIDVxMCAzIDMuNiAzbC4yLTE2LjNxMS43LTMuNiAzLjQgMGwuMSAxMC43cTMuNi4xIDMuOC0zdi0zLjJxMS40LTIuMyAyLjMuM3YzcTAgNS41LTYgNS43bC4xIDIweiIvPgo8cGF0aCBkPSJNNjQzIDE3MGw4My01IDQ2LTEgMjMtMyAxNi0xIDI5LTYgMTYtMSAxMS00IDggMSAxNC0zIDQtMyA1LTEgNCAyIDExLTEgOC00IDQgMSA0LTIgNSAxIDE3LTQgNS0zIDQgMSAzLTIgMTQtMSA4LTQgNyAyIDExLTIgNi00IDcgMiA3LTEgMTEtNSA0IDEgMy00IDUgMSAxMC0zIDIgMiA3LTQgNCAxIDgtNCA0IDIgOC00djYzeiIvPgo8cGF0aCBkPSJNODQ4IDE1NmwtNC01IDYgMi0xLTYgNCA1IDQtNy0xIDcgNS0yLTIgNXpNOTM0IDE0MmwtNi04IDggMy00LTkgNyA3IDEtMTAgMyAxMCA4LTYtNSA4IDctMS0zIDV6TTEwMDggMTI5bC01LTggNyAzLTUtNyA4IDYtMi0xMSA1IDEwIDItOCAxIDggNy00LTMgOHpNMTA2MiAxMThsLTQtNiA2IDEtMy03IDUgNiAxLTEwIDIgOCA1LTctMiA5IDgtNHY5eiIvPgo8L2c+CjxwYXRoIGZpbGw9InVybCgjdmVpbCkiIGQ9Ik0wIDBIMTA4MFYxNzBIMHoiLz4KPC9zdmc+Cg==) 83% center/cover no-repeat,#142d41}
+.hero h1{font-size:clamp(1.8rem,8vw,2.25rem);text-shadow:0 2px 8px #06172766}
+.hero .label{color:#ffd7a5}
+.hero button{color:white;font-size:.9rem;text-align:left;margin:-5px 0 -8px}
+.hero svg{color:#ffca86}
+.card{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 3px 10px #0c263907;padding:17px}
+.btn{justify-content:center;border-radius:13px;color:white;background:var(--teal);width:100%;padding:12px;min-height:49px}
+.btn.soft,.chip{background:var(--mint);color:var(--teal)}
+.chip{padding:5px 10px;border-radius:16px;font-weight:650;font-size:.86rem}
+.grow{flex:1;min-width:0}
+.line{justify-content:space-between}
+.date{display:grid;color:var(--teal);background:var(--mint);text-align:center;border-radius:13px;font-size:.8rem;padding:8px 12px;font-weight:750;min-width:55px;text-transform:uppercase;line-height:1.18}
+.date b{font-size:1.4rem}
+.icon{width:23px;height:23px;vertical-align:middle;flex-shrink:0}
+.card>.btn,.pad{margin-top:15px}
+.feelings{display:flex;gap:2px;justify-content:space-between;margin:15px -6px 0}
+.feelings button{color:var(--sub);display:grid;justify-items:center;gap:7px;font-size:.85rem;min-width:44px;flex:1;font-weight:500}
+.feelings svg{width:min(47px,12vw);height:auto}
+.feelings button[aria-pressed=true]{color:var(--teal);font-weight:750}
+.feelings button[aria-pressed=true] svg{border-radius:50%;outline:2px solid var(--teal);outline-offset:2px}
+.divide{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+.block{display:block}
+.item{color:var(--ink);text-align:left;width:100%;min-height:68px}
+.item .icon{color:var(--teal)}
+.box{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--mint);flex-shrink:0}
+.item+.item{border-top:1px solid var(--line)}
+.chev{color:#6a7883;font-size:1.6rem;font-weight:400}
+nav{position:fixed;bottom:0;background:white;border-top:1px solid var(--line);left:50%;transform:translateX(-50%);width:min(100%,500px);display:flex;padding:8px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 20px #0e273905;z-index:4}
+nav button{flex:1;display:grid;place-items:center;gap:3px;font-size:.875rem;color:#546674;padding:6px 0;font-weight:500;position:relative}
+nav button[aria-current]{color:var(--teal);background:#e9f5f1;border-radius:15px;font-weight:700}
+nav i{background:#a74125;border:2px solid white;width:13px;height:13px;position:absolute;border-radius:50%;left:calc(50% + 6px);top:3px}
+footer{text-align:center;padding:21px 10px 0}
+dialog{padding:22px;max-height:88vh;max-height:88dvh;overflow:auto;border:none;border-radius:24px;color:var(--ink);width:min(calc(100vw - 24px),448px);box-shadow:0 20px 60px #07172447}
+dialog::backdrop{background:#0e1e32a3}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{font-size:1.45rem;letter-spacing:-.6px}
+.close{display:grid;place-items:center;min-width:44px;color:var(--ink);margin-right:-8px}
+.callout{padding:14px;background:#edf6f3;border-radius:14px}
+label.row{min-height:55px;cursor:pointer}
+input{width:22px;height:22px;accent-color:var(--teal);flex-shrink:0}
+.map{overflow:hidden;border-radius:20px;background:white;border:1px solid var(--line)}
+.map .card{border:0;box-shadow:none}
+.themes{display:flex;gap:6px}
+.themes button{flex:1;border:1px solid var(--line);border-radius:13px;font-size:.91rem}
+.themes button[aria-pressed=true]{background:var(--teal);color:white}
+.pins{display:flex;justify-content:space-between}
+.pins button{width:19%;display:grid;place-items:center}
+.pins svg{width:100%;height:auto}
+#live{position:fixed;left:-9999px}
+@media(max-width:360px){.phone{padding-left:11px;padding-right:11px}.card{padding:14px}.feelings button,nav button{font-size:.8rem}.row{gap:8px}dialog{padding:17px}}
+
+.join{font-size:.91rem!important}
+.joinlink{margin-top:16px;text-decoration:none;font-weight:650}
+dialog .btn{margin-top:13px}
+button[data-act^=view]{min-height:68px}
+.card .warn{margin:12px 0 0;padding:10px;border-radius:12px;background:#fff3df;color:#703519;font-weight:600}
+nav,header{isolation:isolate}
+[aria-live=polite]{max-width:100%}
+@media(max-width:350px){header strong{font-size:1.45rem}header{gap:6px}.join{padding:4px 8px!important}}
+@media(min-width:700px){body{background:linear-gradient(135deg,#e4ebed,#cbd9e1)}}
+</style>
+
+
+
+</head>
+<body>
+<div class="phone">
+<header>
+<svg aria-hidden="true" width="32" height="38" viewBox="0 0 32 38" fill="#10293f">
+<path d="M16 1 31 7v11c0 8-7 14-15 19C8 32 1 26 1 18V7Z"/>
+<path fill="none" stroke="#ffbf85" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 5 27.5 9.5v8c0 6-5 11-11.5 15C9.5 28.5 4.5 23.5 4.5 17.5v-8ZM5 21l7-7 7 7 4-4 4 4M9 26l4-4 6 6"/>
+<circle cx="20" cy="13" r="2.5" fill="#ffbf85"/>
+</svg>
+<strong>Sentinel</strong><button type="button" class="join" data-act="join">Join the test</button>
+</header>
+<main id="screen" tabindex="-1"></main>
+<footer>Fictional preview for John Doe. Demo choices reset on reload. Joining the test is optional.<br><button data-act="reset">Reset demo</button></footer>
+<nav aria-label="Main"></nav>
+</div>
+<dialog aria-labelledby="heading"></dialog>
+<div id="live" role="status" aria-live="polite"></div>
+<script>
+'use strict'
+
+// Map, route and controls use the same 360 × 210 artboard. The 44px hit
+// targets remain independent of the artboard scale in Safari and on the Mac.
+let cbArtboard = 0
+function trailMap(level, selected, theme, marker) {
+  const bounded = n => Math.max(1,Math.min(5,Math.round(Number(n)) || 1))
+  level = bounded(level)
+  selected = bounded(selected || level)
+  const id = 'cbScene'+(++cbArtboard)
+  const night = theme === 'stars'
+  const dawn = theme === 'dawn'
+  const tone = night ? {
+    zenith:'#0b1637', sky:'#384582', horizon:'#c57d95', light:'#c5dcff', sun:'#f6faff',
+    far:'#815682', city:'#574773', middle:'#454067', rock:'#6a4865', face:'#a06986',
+    rim:'#e6acca', shade:'#382f56', cleft:'#292a51', near:'#202646', foreground:'#10192e'
+  } : dawn ? {
+    zenith:'#29768f', sky:'#93c8cd', horizon:'#ffe5ba', light:'#fff9d9', sun:'#fffde7',
+    far:'#c3958d', city:'#ab8181', middle:'#8d7481', rock:'#b66851', face:'#e89961',
+    rim:'#ffdda3', shade:'#7c5261', cleft:'#564960', near:'#345064', foreground:'#132e42'
+  } : {
+    zenith:'#4a5c82', sky:'#d9877b', horizon:'#ffcd83', light:'#ffb750', sun:'#fffac9',
+    far:'#d47b64', city:'#af6262', middle:'#a55658', rock:'#bc5336', face:'#ec8246',
+    rim:'#ffc17a', shade:'#823b41', cleft:'#532e43', near:'#38304a', foreground:'#101f33'
+  }
+  const points = [[46,174],[107,144],[169,123],[231,94],[292,59]]
+  const curves = [
+    'M46 174C57 160 94 169 89 160S79 151 107 144',
+    'M107 144C130 136 158 151 150 141S133 128 169 123',
+    'M169 123C187 116 222 129 213 118S193 106 231 94',
+    'M231 94C250 89 290 103 278 89S251 74 292 59'
+  ]
+  const route = curves.map((path,i) =>
+    '<path d="'+path+'" '+(i+1<level?'stroke="#ffcf72" stroke-width="3.3"':'stroke="#fff3dd" stroke-width="2.7" stroke-dasharray="1.1 6"')+'/>'
+  ).join('')
+  const stars = Array.from({length:104},(_,i)=>{
+    const x=(23*i*i+83*i+11)%359, y=(i*13+i*i*5)%89
+    const r=i%5===0?.83:i%3===0?.55:.39
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" opacity="'+(.32+(i%5)*.14)+'"/>'
+  }).join('')
+  const city=Array.from({length:34},(_,i)=>{
+    const height=[3,6,4,8,4,3,6,9,4,6,9,11,8,17,13,7,10,14,8,18,9,11,13,12,6,8,5,3,4,8,3,6,4,8][i]
+    const x=i*3.3,y=131-height
+    return '<path fill="'+tone.city+'" d="M'+x+' 134V'+y+'h3v'+(height+3)+'Z"/>'+
+      (height>8?'<path fill="'+tone.sun+'" opacity=".68" d="M'+(x+.65)+' '+(y+1)+'h.75v.7h-.75z m1.2 1.9h.7v.7h-.7z"/>':'')
+  }).join('')
+  function saguaro(x,y,size,mirror=false){
+    return `<g transform="translate(${x} ${y}) scale(${mirror?-size:size} ${size})">
+      <path d="M-3 0l.6-34C-14-34-16-39-16-47v-11c0-3.4 4.3-3.3 4.5-.4l.4 12c0 5 2.7 7.2 8.6 7.2l.2-34c0-5 5.9-5 6 0l.2 25.7c4 .2 6.1-2 6.4-5.7l.3-12.3c.1-3.1 4.3-3.2 4.3.3v12c0 7-3.3 10.7-11 11l.2 21q6-.4 6.2-6l.2-6.6c0-2.8 3.9-2.7 3.9 0v7q0 9-10.3 10L4 0Z"/>
+      <path d="M-1 0l-.3-73 1.7-1L0-45zm-13-58v12q0 9 10 9-8-2-8-11v-10zM11-51l.6-14 1 .5-.3 11-2 5z" fill="${tone.rim}" opacity=".23"/></g>`
+  }
+  function yucca(x,y,size){
+    return `<path transform="translate(${x} ${y}) scale(${size})" d="M0 0l-14-5 9 1-11-9 11 5-4-9 7 9 1-14 3 14 5-10-2 12 9-8-6 9 9-2L7 0Z"/>`
+  }
+  const sky = night ? `<g fill="#fff1d7">${stars}<path d="M134 12l1 5 4 1-4 1-1 5-1-5-4-1 4-1zm97 29 1 3 3 1-3 1-1 3-1-3-3-1 3-1zm84-27 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/></g>
+    <path fill="${tone.sun}" d="M75 37a19 19 0 1 0 14 30A20 20 0 0 1 75 37Z"/>`
+    : `<circle cx="69" cy="71" r="23" fill="url(#${id}Sun)"/>
+    <path fill="${tone.sun}" opacity=".75" d="M7 77l20-2 8 .5 4-1 19 1-15 2ZM75 64l24-1.5 23 1-10 1zM34 85l29-1 4 1 22 .8-26 .3z"/>
+    <g fill="none" stroke="${tone.near}" stroke-width="1.25" stroke-linecap="round">
+    <path d="M119 49q3-1 5 2 1.8-3.5 5-3.5m-15 9q2-.6 3 1 1.3-2 3-2m15 0q2-.2 3 2 2-2.7 4-2.1"/></g>`
+  const art=`<svg class="cb-vista" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="${id}Sky" x2="0" y2="1">
+        <stop stop-color="${tone.zenith}"/><stop offset=".51" stop-color="${tone.sky}"/><stop offset=".94" stop-color="${tone.horizon}"/>
+      </linearGradient>
+      <radialGradient id="${id}Glow">
+        <stop stop-color="${tone.sun}" stop-opacity=".94"/><stop offset=".36" stop-color="${tone.light}" stop-opacity=".64"/>
+        <stop offset="1" stop-color="${tone.light}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="${id}Sun" x2="0" y2="1"><stop stop-color="${tone.sun}"/><stop offset="1" stop-color="${tone.horizon}"/></linearGradient>
+      <linearGradient id="${id}Mesa" x2=".2" y2="1">
+        <stop stop-color="${tone.face}"/><stop offset=".34" stop-color="${tone.rock}"/><stop offset=".75" stop-color="${tone.shade}"/><stop offset="1" stop-color="${tone.near}"/>
+      </linearGradient>
+      <linearGradient id="${id}Shade" x2="0" y2="1">
+        <stop stop-color="${tone.shade}"/><stop offset=".66" stop-color="${tone.cleft}"/><stop offset="1" stop-color="${tone.near}"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#${id}Sky)" d="M0 0H360V144H0z"/>
+    <ellipse fill="url(#${id}Glow)" cx="69" cy="${night?56:71}" rx="${night?59:129}" ry="${night?52:101}" opacity="${night?.35:.98}"/>
+    <path fill="${tone.horizon}" opacity="${night?.15:.4}" d="M0 35l13-2 5 .6 4-2 18-1 13 1.5 25-1-21 3-12 2-45 2zM112 18l26-2 17 1 5-2 14 1 28-1-25 3-17 2zM129 29l33-2 5 1 19-1-27 3zM231 30l27-3 19 .1 2-2 31-1 4-1 46-3v7l-28 1-37 2 2-2-39 3zM300 41l23-2 22-1-12 2zM0 51l27-3 8 1 8-1 8 2-51 3zM154 62l10-3 12 .3 16-2 18 1-10 1-13-.1-13 3z"/>
+    ${sky}
+    <path fill="${tone.far}" opacity=".74" d="M0 87l7 4 7-2 8 5 8-1 10 7 4-1 15 6 5-2 6 1 7-4 3 1 13-6 8 1 12-7 6 .2 9-5 7 3 12-9 8 3 13-7 6 4 13-7 17 12 13-3 9 6 14-2 23 16 32 1 17-10 5 1 10-9 11 2 10-8 5 1 7-5v80H0Z"/>
+    <path fill="${tone.far}" d="M0 97l15 7 8-1 7 3 14 2 5 4 10-1 8 4 8-2 10 2 7-5 7 1 7-4 15-3 10-7 12-3 18 7 17 3 30 16 96-8 13-7 5 .5 14-8 5 1 19-11v67H0Z"/>
+    <path fill="${tone.middle}" d="M0 103l14 9 8-1 7 5 15 2 7 5 12-1 11 2 11-4 9 1 15-6 5 1 16-14 5-2 14-6 40 18 53 13 62-6 22-8 16-4 9-5 9-1v63H0Z"/>
+    <path fill="${tone.horizon}" opacity=".34" d="M0 119l59 5 73-3v21H0z"/>
+    ${city}
+    <path fill="${tone.middle}" d="M0 129l119 3 16 29H0Z"/>
+    <path fill="${tone.horizon}" opacity=".5" d="M8 130l29 1 18 .7-28 .4zm52 3 25 .6-17 .6zm-36 3 19-.4-1 .8z"/>
+    <!-- The knobby head, paired buttes, saddle and long sloping back. -->
+    <path fill="url(#${id}Mesa)" d="M0 154l28-9 18-2 18-7 8-1 14-12 7-2 10-13 6-6 2-10 5-3 3-8 9-2 4 2 4-1 5 4 2 11 5 4 4-12 6-1 5-6 7 1 2 8 5 2 3 7 6 3 9-6 5-1 6-6 8-2 9-8 7-1 10-11 5 1 3-4 5-1 12-9 6 1 7-5 10 1 5 4 7 1 5 8 5 3 7 12 6 2 8 8 6 2 10 12 8 2 5 6 10 5v95H0Z"/>
+    <path fill="url(#${id}Shade)" d="M39 160l30-19 13-1 11-13 15-13 11-18-4 16-16 20 27-18 5-19-1-9 7 1 4 14 7-2 8-10-3 10-11 16 14-8 7-14-1-9 7 1 7 14 9 5 20-12 15-2 16-13-18 22-30 21 40-15 28-25 24-14 3-12 7 2 7 24 9 5 5 10 20 13 19 21 10 2v69H35Z"/>
+    <g fill="${tone.face}">
+      <path d="M69 137l17-14 7-2 10-13 6-6 2-10 5-3 3-8 9-2 4 2 4-1 5 4 2 11 5 4-1 4-8-6-4-12-5 2-3-2-6 4-3 9-3-2-5 12-5 2-6 9-4 1-5 6-5-1z"/>
+      <path d="M141 109l7-10 4-12 6-1 5-6 7 1 2 8 5 2 3 7 6 3-6 3-8-9-5-3-2-7-5 5-2 7-1-6-3 5zM184 105l11-10 5-1 6-6 8-2 9-8 7-1 10-11 5 1 3-4 5-1 12-9 6 1 7-5 10 1 5 4 7 1 5 8 5 3 7 12 6 2 8 8 6 2 10 12 8 2 5 6-11-4-15-12-12-6 11 16-16-17-10-4-6-11-7-6-5-8-7 4-2 8-3-5-5 5-6 12-8 9 8-16-9 5-4-4-11 9 4-9-13 5-14 10-9-1-14 11z"/>
+      <path d="M107 117l12-17-4 13-14 11zM127 113l5-15 1 8-4 9-18 12zM155 109l9-11-3 9-13 9zM159 119l10-13 4 3zM211 103l18-16-10 14-18 10zM239 104l22-19-7 11zM274 89l9-17-3 14zM291 74l4-6 5 12-6-4zM309 92l8 3 11 14-8-5z"/>
+    </g>
+    <path fill="${tone.rim}" d="M111 92l5-3 3-8 9-2 4 2 4-1 4 3-7-1-2 2-4-2-6 2-6 10-8 9zm42-5 5-1 5-6 7 1 2 8-5-6-4 .3-4 5zM187 101l8-6 5-1 6-6 8-2 9-8 7-1 10-11 5 1 3-4 5-1 12-9 6 1 7-5 10 1 4 4-11-2-10 6-6-2-10 9-7 2-4 5-4-1-10 9-6 1-11 8-5 1-9 8zM295 55h5l5 8 5 3 6 11-10-9zm-27 5 8-3-14 13-8 2zM122 96l4-8-1 8-5 9zm108-12 11-8-11 11z"/>
+    <path fill="${tone.rock}" d="M32 155l24-8 15 1 15-8 19-4 7-6 11-2 7-6 18 4 18-4 22-11 10-1 24-11 8 1 16-6 8 3 13-9 12 2 9-12 9 3 16 20 9 4 5 8 15 6 18 16v65H32Z"/>
+    <path fill="${tone.shade}" d="M55 155l43-11 16-7 12-1 7-12 14 5 17-5 21-6 11-2 9-6 21-8-10 10-23 11-24 6-45 23 68-12 51-26 15-5 19-16 14-8 6 11 11 8 14 20 38 16v60H55Z"/>
+    <path fill="${tone.face}" d="M87 140l17-6 24-13 5 3-17 7-8 7zm50-2 11-8 15-4-9 6zm23-10 26-15 10-1-13 5-9 6zm36-17 22-12 12 1 16-6 8 3-18 3-15 4-15 2zm39 2 13-7 7 1 13-11-7 10zm46-17 7-14 9 3 13 18-18-14z"/>
+    <path fill="${tone.cleft}" d="M0 159l20-6 8 3 20-4 25 7 37-5 15 5 17-8 11-1 11-6 24-3 16-10 6 2 21-6 18-11 10-1 7-6 14 1 21-9 7 9 9 2 23 14 20 4v80H0Z"/>
+    <path fill="${tone.shade}" d="M111 165l44-11 11-7 19-4 7 1 10-6 10 1 27-13 12-8 8 1 15-5 15-2 9-7 10 7-18 3-23 9-26 6-11 8-18 1-24 8-7 5-13 2-16 7-20 5Z"/>
+    <g fill="${tone.near}">
+      ${saguaro(74,163,.31,true)}${saguaro(158,171,.4)}${saguaro(300,147,.34,true)}${saguaro(313,148,.23)}
+      <path d="M0 149l35 3 8 5 34 5 29 10 17-2 10 2 23-8 11 1 26-8 11-10 14 1 21-9 9 2 20-7 4 2 15-5 30 4 20-10 11-1 12-8v94H0Z"/>
+    </g>
+    <path fill="${tone.shade}" opacity=".62" d="M91 178l41-2 22-8 13 1 27-8 8-7 12-1 21-9-22 13-9 1-10 8-25 5-12 5-12 1-12 5zM223 160l17-10 15-3 8-7 20-3-9 5-13 4-13 7z"/>
+    <g fill="${tone.foreground}">
+      ${saguaro(17,182,1.12)}${saguaro(342,163,1.38,true)}${saguaro(291,190,.66)}${saguaro(117,206,.48,true)}
+      <path d="M0 158l21 11 8 8 13 4 5 6 14 2 6 5 25 3 11-4 21 3 21-8 13 3 22-5 10-6 16 2 12-9 10 1 15-7 20-2 10-5 14 2 17-6 10 2 22-13 15-2 9-7v74H0Z"/>
+      ${yucca(9,168,.74)}${yucca(81,199,.82)}${yucca(136,196,.55)}${yucca(162,194,.92)}${yucca(238,173,.64)}${yucca(253,171,.38)}${yucca(312,161,.84)}${yucca(357,150,1.12)}
+    </g>
+    <g stroke-linecap="round" fill="none"><path d="${curves.join(' ')}" stroke="#0c1c32" stroke-width="5.7" opacity=".42"/>${route}</g>
+  </svg>`
+  const emblem = marker==='paw' ?
+    '<g fill="currentColor"><ellipse cx="4" cy="9" rx="2" ry="2.7" transform="rotate(-20 4 9)"/><ellipse cx="9" cy="5.7" rx="2.1" ry="3"/><ellipse cx="15" cy="5.7" rx="2.1" ry="3"/><ellipse cx="20" cy="9" rx="2" ry="2.7" transform="rotate(20 20 9)"/><path d="M5 17c1-2 4-7 7-7s6 5 7 7c1 3-2 5-5 4q-2-1-4 0c-3 1-6-1-5-4z"/></g>' :
+    marker==='star' ? '<path fill="currentColor" d="m12 1 3.3 7.1 7.7.9-5.6 5.4 1.4 7.6-6.8-3.8L5.2 22l1.4-7.6L1 9l7.7-.9z"/>' :
+    '<circle cx="12" cy="12" r="5.4" fill="currentColor"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+  const pin='<svg class="cb-pin" aria-hidden="true" viewBox="0 0 28 33"><path fill="#13344a" stroke="#fff0c2" stroke-width="1.5" d="M14 31 10 26a12.5 12.5 0 1 1 8 0Z"/><g transform="translate(5 5) scale(.75)">'+emblem+'</g></svg>'
+  const controls=points.map(([x,y],i)=>{
+    const n=i+1, here=n===level, passed=n<level
+    const tag=here?'current':passed?'completed':'ahead'
+    return `<button type="button" data-stop="${n}" aria-label="Level ${n}, ${tag}" aria-pressed="${n===selected}" ${here?'aria-current="step"':''}
+      class="cb-node cb-${tag}" style="left:${x/3.6}%;top:${y/2.1}%"><span>${n}</span>${here?pin:''}</button>`
+  }).join('')
+  return `<div class="cb-map" role="group" aria-label="Camelback Mountain trail">
+    <style>
+      .cb-map{display:block;position:relative;width:100%;aspect-ratio:360/210;overflow:hidden;isolation:isolate;container-type:inline-size}
+      .cb-map .cb-vista{display:block;width:100%;height:100%;position:absolute;inset:0}
+      .cb-map button.cb-node{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;box-sizing:border-box;cursor:pointer;margin:0;padding:0;border:0;background:none;width:44px;height:44px;border-radius:50%;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+      .cb-map .cb-node span{box-sizing:border-box;display:grid;place-items:center;font:700 14px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#153049;color:white;border-radius:50%;border:2px solid #fff3d4;width:27px;height:27px;pointer-events:none;box-shadow:0 2px 5px #071a2eb3}
+      .cb-map .cb-completed span{background:#196656;color:white;border-color:#c0f8dd}
+      .cb-map .cb-current span{background:#ffd680;color:#1f2c3a;border-color:#fff7d6;box-shadow:0 0 0 2px #85492f,0 0 0 4px #ffd680,0 2px 8px 3px #40242f99}
+      .cb-map .cb-node[aria-pressed=true] span{outline:2px solid white;outline-offset:3px;box-shadow:0 0 0 4px #17293f,0 0 0 6px #17293f99}
+      .cb-map .cb-current[aria-pressed=true] span{outline-color:#ffe69f;box-shadow:0 0 0 4px #984729,0 0 0 6px #17293f80}
+      .cb-map .cb-node:focus-visible{outline:3px solid white;outline-offset:0;box-shadow:0 0 0 5px #162f48}
+      .cb-map .cb-pin{position:absolute;width:24px;height:28px;top:-24px;left:10px;pointer-events:none;color:#ffda87;filter:drop-shadow(0 1px 2px #17294080)}
+      @container(max-width:305px){.cb-map .cb-pin{width:18px;height:21px;top:-18px;left:13px}}
+      @media(prefers-reduced-motion:no-preference){
+        .cb-map .cb-node span{transition:transform .17s ease}
+        .cb-map .cb-node:active span{transform:scale(.86)}
+        .cb-map .cb-pin{animation:cbFloat 2.5s ease-in-out infinite}
+        @keyframes cbFloat{50%{transform:translateY(-2.5px)}}
+      }
+    </style>${art}${controls}</div>`
+}
+
+;
+'use strict'
+
+// The caller supplies the accessible badge name on its button. These little
+// enamel pins have no global SVG ids, so any number can share the same page.
+function trailMedal(id, size=56, earned=true) {
+  const side = typeof size==='number' && Number.isFinite(size) && size>0 ? size : 56
+  const [ink,navy,sea,mint,berry,plum,rust,red,sand,gold,light,ivory] = earned ?
+    ['#102b40','#234968','#147669','#76dbbd','#703f61','#a86b87','#9c492c','#e46d40','#ffb479','#f4ad3d','#ffdd80','#fff5d8'] :
+    ['#657888','#8294a2','#8294a2','#c3d0d9','#7c8f9e','#95a9b8','#8698a6','#a0b1bd','#c2ced7','#c1cdd7','#d9e3ea','#f3f7f9']
+  const p=(d,c,edge='none',w=0)=>'<path fill="'+c+'" stroke="'+edge+'" stroke-width="'+w+'" d="'+d+'"/>'
+  const line=(d,c,w)=>p(d,'none',c,w)
+  const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+  const star=(x,y,r=1)=>'<g transform="translate('+x+' '+y+') scale('+r+')">'+p('M0-7 1.8-2 6 0 1.8 2 0 7-1.8 2-6 0-1.8-2Z',ivory)+'</g>'
+  const turn=(deg,s)=>'<g transform="rotate('+deg+' 50 49)">'+s+'</g>'
+  const coin='M50 8a41 41 0 1 1 0 82 41 41 0 1 1 0-82Z'
+  const hex='M45 9q5-3 10 0l28 15q5 3 5 9v32q0 6-5 9L55 89q-5 3-10 0L17 74q-5-3-5-9V33q0-6 5-9Z'
+  const arch='M12 47a38 38 0 0 1 76 0v23q0 6-5 8L55 89q-5 2-10 0L17 78q-5-2-5-8Z'
+  const shield='M50 8 87 20v24q0 30-37 46Q13 74 13 44V20Z'
+  const seal='M50 7 60 11 71 12 78 20 87 26 89 37 94 48 89 59 87 70 78 76 71 84 60 85 50 90 40 85 29 84 22 76 13 70 11 59 6 48 11 37 13 26 22 20 29 12 40 11Z'
+  // Lower edge, rolled brass rim and enamel inset.
+  const pin=(shape,ground,motif,metal=light)=>
+    '<g transform="translate(0 2)">'+p(shape,ink,ink,9)+'</g>'+
+    p(shape,metal,ink,8)+p(shape,ground,metal,5)+line(shape,ink,1.6)+motif
+  let art
+  switch(id){
+    case 'focus':
+      art=pin(coin,sea,
+        dot(50,49,33,ink)+dot(50,49,30,navy)+
+        [0,90,180,270].map(a=>turn(a,line('M50 14v6',ivory,3)+line('M26 25l3 3',mint,2.5))).join('')+
+        turn(32,p('M50 15 63 49 50 83 37 49Z',ivory,ink,3)+p('M50 15 63 49H37Z',red)+
+          p('M50 15V49H37Z',sand)+p('M50 49H63L50 83Z',gold))+
+        dot(50,49,7,ink)+dot(50,49,3,light))
+      break
+    case 'prep':
+      art=pin(arch,navy,
+        line('M41 28v-4q0-6 9-6t9 6v4',light,4)+
+        p('M33 44H20v20q0 6 7 6h46q7 0 7-6V44H67',red,ink,3)+
+        p('M29 38q0-11 10-11h22q10 0 10 11v31q0 6-6 6H35q-6 0-6-6Z',gold,ink,3)+
+        p('M27 38q0-11 11-11h24q11 0 11 11v3l-23 8-23-8Z',red,ink,3)+
+        p('M39 55h22v14H39z',sea,ink,3)+line('M40 60h20',mint,2)+
+        line('M36 40v8m28-8v8',ivory,5)+line('M40 31h20',sand,3)+star(50,39,.8),sand)
+      break
+    case 'schedule':
+      art=pin(hex,sea,
+        p('M24 36q0-6 6-6h40q6 0 6 6v32q0 6-6 6H30q-6 0-6-6Z',ivory,ink,3.5)+
+        p('M26 44v-8q0-4 4-4h40q4 0 4 4v8Z',red)+line('M25 45h50',ink,3)+
+        line('M37 24v11m26-11v11',ink,8)+line('M37 24v11m26-11v11',light,4)+
+        [33,44,55,66].map(x=>dot(x,53,3,navy)+dot(x,64,3,navy)).join('')+
+        dot(55,64,7,red)+dot(55,64,3,ivory),mint)
+      break
+    case 'updates':
+      art=pin(coin,berry,
+        star(48,21,.9)+star(33,24,.48)+star(63,23,.6)+
+        p('M21 32H76V68H21Z',sand,ink,3.5)+
+        p('m21 67 26-22 29 22Z',ivory,ink,2.8)+
+        p('m21 32 27 21 28-21Z',ivory,ink,3)+
+        dot(68,66,17,ink)+dot(68,66,14,mint)+line('m60 66 5 5 11-11',ink,4.8),sand)
+      break
+    case 'arrival':
+      art=pin(shield,sea,
+        star(67,29,.9)+star(57,24,.48)+
+        p('M26 57V32l8-4 7 6 8-2 3 11 8 6 10 1q6 1 6 11v2H26Z',sand,ink,3)+
+        p('M26 58V45q14 0 15 13Zm52 3H54q3-8 9-10l8 1q6 2 7 9',rust)+
+        line('M27 32l8-3 6 5 7-2',ivory,5)+line('M43 41l8-2m-5 9 8-4m-3 9 8-5',ink,3.2)+
+        p('M25 58h15l6 3h31v6H46l-5-2H25Z',gold,ink,3)+
+        line('M29 66v2m8-2v2m13 0v2m9-2v2m9-2v2',ink,4))
+      break
+    case 'plan':
+      art=pin(hex,navy,
+        p('m21 32 19-7 20 7 19-7v40l-19 7-20-7-19 7Z',ivory,ink,3)+
+        p('m40 27 20 7v36l-20-7Z',mint)+p('m23 35 15-6v12l-15 6Zm39 26 15-6v9l-15 5Z',sand)+
+        line('M40 27v37m20-30v36',sea,1.8)+
+        p('M29 59Q28 42 46 52T65 42','none',ink,3.5).replace('/>',' stroke-dasharray="3 6"/>')+
+        dot(29,59,5,ink)+dot(29,59,2,red)+
+        p('M65 48Q53 38 53 31a12 12 0 0 1 24 0q0 7-12 17Z',red,ink,3)+dot(65,31,4.8,ivory),mint)
+      break
+    case 'outcome':
+      art=pin(arch,berry,
+        dot(60,40,21,gold)+dot(60,40,17,light)+
+        p('M16 54 31 43 54 60 74 46 84 54V70L50 84 16 70Z',red)+
+        p('M16 65Q38 57 57 68L84 58V70L50 84 16 70Z',ink)+
+        line('M45 70V30M45 48q-14 0-14-9v-3m14 22q19 0 19-10v-6',ink,14)+
+        line('M45 70V30M45 48q-14 0-14-9v-3m14 22q19 0 19-10v-6',sea,8)+
+        line('M43 30v34M29 36v4m33 2v6',mint,2)+star(29,26,.66),sand)
+      break
+    case 'follow':
+      art=pin(coin,navy,
+        '<g transform="translate(0 8)">'+[-90,-60,-30,0,30,60,90].map(a=>turn(a,line('M50 15v7',light,4))).join('')+'</g>'+
+        p('M27 57a23 23 0 0 1 46 0Z',gold)+p('M32 57a18 18 0 0 1 36 0Z',light)+
+        p('M14 57h72l-5 12-10 9-10 4-19 2-19-12Z',sea)+line('M17 57h66',ivory,3.5)+
+        line('M35 65h29m-22 7h15m-9 6h4',mint,3.6))
+      break
+    case 'summit':
+      art=pin(seal,rust,
+        dot(50,48,38,gold)+dot(50,48,34,ink)+dot(50,48,31,navy)+
+        dot(61,38,12,gold)+dot(61,38,9,light)+
+        p('M19 53 30 39 37 37 41 44 47 42 53 33 58 36 63 46 69 46 81 56 74 62 57 68 29 62Z',gold,ink,2)+
+        p('M20 54 31 41l6-2-9 13 15-6 10-11-6 14 13-4 10 5-16 2-14 10Z',ivory)+
+        p('m21 54 15-7-7 9 15-4 12-12-4 14 15-5 11 9-8 9-13 9-23-4Z',rust)+
+        p('M22 57q17 7 30 2l15-4 12 3Q52 102 22 57Z',ink)+
+        p('M50 58l2.6 6 6.4.6-5 4.3 1.5 6.3-5.5-3.4-5.5 3.4L46 69l-5-4.4 6.4-.6Z',light)+
+        star(39,29,.94)+star(46,23,.45)+star(18,27,.9)+star(81,69,.9))
+      break
+    case 'legacy':
+      art=p('M26 53 13 95l17-6 9 8 8-35Zm48 0 13 42-17-6-9 8-8-35Z',red,ink,3)+
+        line('m22 83 6-17m50 17-6-17',light,3)+
+        '<g transform="translate(8 0) scale(.84)">'+pin(shield,navy,
+          dot(60,37,10,gold)+
+          p('m19 54 21-26 16 19 6-5 17 14-21-5-6 5-12-15-18 20Z',ivory)+
+          p('m27 62 13-14 12 15 11-9 11 7-23 22Z',sand)+line('m42 68 8 7 9-7',light,2))+'</g>'
+      break
+    default: art=pin(coin,navy,star(50,49,3.8))
+  }
+  const lock=earned?'':dot(78,77,21,ivory)+dot(78,77,18,ink)+
+    line('M71 76v-5a7 7 0 0 1 14 0v5',ivory,3.5)+p('M68 74h20v13H68Z',ivory)+dot(78,80,2.5,ink)
+  return '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="'+side+'" height="'+side+'" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">'+art+lock+'</svg>'
+}
+
+;
+'use strict'
+const screenEl=document.querySelector('main'), nav=document.querySelector('nav'), modal=document.querySelector('dialog')
+const icons={
+ home:'M3 10 12 3l9 7v11h-6v-8H9v8H3Z',
+ visits:'M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-5',
+ help:'M4 4h16v13H9l-5 4zM9 10h6m-3-3v6',
+ journey:'M2 19 10 5l4 7 3-4 6 11ZM7 11l3 2 3-2',
+ pin:'M5 9a7 7 0 1 1 14 0 7 7 0 1 1-14 0ZM8 15l-1 7 5-3 5 3-1-7',
+ ride:'M4 10l2-5h12l2 5 2 2v6H2v-6ZM4 10h16M6 14h2m8 0h2M4 18v2m16-2v2',
+ time:'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0ZM12 6v6l4 2',
+ call:'M7 3H3c-1 9 9 19 18 18v-5l-5-2-2 2q-4-2-6-6l2-2z',
+ close:'M6 6l12 12M6 18 18 6',
+ check:'M4 12l5 5L20 6',
+ book:'M5 3h14v18H5ZM3 7h4m-4 5h4m-4 5h4m3-10h5m-5 4h5'
+}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="icon" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'
+const button=(a,title,soft=false)=>'<button data-act="'+a+'" class="btn '+(soft?'soft':'')+'">'+title+'</button>'
+const row=(a,k,t,sub)=>'<button class="row item" data-act="'+a+'"><span class="box">'+icon(k)+'</span><span class="grow">'+t+'<small class="block">'+sub+'</small></span><span aria-hidden="true" class="chev">›</span></button>'
+const topics={
+ ride:['I need a ride','Getting to the clinic','We can help you explore transportation options. Could we call you to plan your ride?','No ride has been booked.'],
+ time:['A different time','Changing a visit','We can ask the clinic about other times. Please keep your current appointment until you hear back.','Your appointment has not changed.'],
+ call:['A call back','Talking with the team','We received your request to talk. You can pick a question from your visit checklist while you wait.','No call has been scheduled.']
+}
+const moods=['Tough','Low','Okay','Good','Great']
+const tips=['You can ask for help getting to your visit.','It’s okay to take it slow today.','Pick one question for your next visit.','Take a look at your progress on the trail.','Explore the summit on your journey map.']
+const tasks=['Check the appointment time','Plan how to get there','Pick a question for the provider']
+const pins=[
+ ['focus','Small moment','Choose a face on Home.','home'],
+ ['schedule','Getting ready','Check a box in Visits.','visits'],
+ ['plan','Speak up','Try a demo request for help.','help'],
+ ['updates','In the loop','Open a sample reply in Help.','help'],
+ ['summit','Camelback summit','Earn the four other pins.','journey']
+]
+const tomorrow=new Date()
+tomorrow.setDate(tomorrow.getDate()+1)
+const dateBox='<span class="date">'+tomorrow.toLocaleDateString('en-US',{month:'short'})+'<b>'+tomorrow.getDate()+'</b></span>'
+const visit='Desert Ridge Therapy'
+const greet=new Date().getHours()
+let page='home',mood=-1,theme='sunset',selected=0,current=null,rows=[],checks=new Set(),earned=new Set()
+const award=i=>{earned.add(i);if(earned.size===4)earned.add(4)}
+const face=i=>{
+ const bend=[-9,-4,0,7,10][i],y=27-bend/4
+ const eyes=i===4?'<path d="M12 18q3-6 6 0m8 0q3-6 6 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>':'<ellipse cx="15" cy="17" rx="1.9" ry="2.5"/><ellipse cx="29" cy="17" rx="1.9" ry="2.5"/>'
+ return '<button data-act="mood'+i+'" aria-pressed="'+(mood===i)+'"><svg aria-hidden="true" viewBox="0 0 44 44" fill="#10293f" style="color:#10293f"><circle cx="22" cy="22" r="21.5" fill="'+['#c4bcf0','#9fd2fa','#8de3ce','#ffda80','#ffae7d'][i]+'"/>'+eyes+'<path d="M15 '+y+'q7 '+bend+' 14 0" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" fill="'+(i===4?'currentColor':'none')+'"/></svg>'+moods[i]+'</button>'
+}
+function home(){
+ return '<section class="hero"><div class="label">Client demo · John Doe</div><h1>Good '+(greet<5||greet>=17?'evening':greet<12?'morning':'afternoon')+',<br>John.</h1><button data-act="journey" class="row">'+icon('pin')+' My journey · '+earned.size+' of 5 pins</button></section>'+
+ (rows.length?'<section class="card">'+receipt(rows[0])+(rows.some(r=>r.needs)?'<p class="warn">Ride still needed · No ride booked</p>':rows[0].replied&&rows[0].kind==='ride'?'<p class="warn">No ride has been booked.</p>':'')+'</section>':'')+
+ '<section class="card"><div class="line"><h2>Next visit</h2><button data-act="visits" style="margin:-10px 0;font-size:.91rem">Visit details</button></div><div class="row pad">'+dateBox+'<div><b>'+visit+'</b><small class="block">Tomorrow · 10:30 AM</small></div></div>'+button('help',icon('help')+'Ask for help')+'</section>'+
+ '<section class="card"><h2>How’s today?</h2><div class="feelings">'+moods.map((_,i)=>face(i)).join('')+'</div><p class="divide sub">'+(tips[mood]||'Try a mood for John. You can always change it.')+'</p></section>'+
+ '<section class="card">'+row('journey','journey','Camelback Mountain','Explore your trail and pins')+'</section>'
+}
+function visits(){
+ return '<h1>My visits</h1><section class="card"><div class="row">'+dateBox+'<div><h2>'+visit+'</h2><p>Tomorrow · 10:30 AM</p></div></div><p class="sub divide">Sample therapy visit for John Doe</p>'+button('help','Ask for help')+'</section>'+
+ '<section class="card"><div class="line"><h2>Visit checklist</h2><span class="chip">'+checks.size+' of 3</span></div>'+tasks.map((t,i)=>'<label class="row"><input type="checkbox" value="'+i+'" '+(checks.has(i)?'checked':'')+'>'+t+'</label>').join('')+
+ '<p class="sub divide">Question to try</p><p>“What should I bring to my next visit?”</p></section>'
+}
+function receipt(r){return row('view'+r.id,r.kind,topics[r.kind][0],r.needs?'Ride still needed':r.replied?(r.read?'Sample reply · Read':'Sample reply · New'):'Demo request sent')}
+function help(){
+ return '<h1>Ask for help</h1><section class="card"><h2>What would help?</h2><p class="sub">Try a sample request for John’s visit. No one is contacted.</p>'+Object.keys(topics).map(k=>row('ask'+k,k,...topics[k])).join('')+'</section>'+
+ '<section class="card"><h2>Firm inbox</h2>'+(rows.length?rows.map(receipt).join(''):'<p class="sub">Sample replies will appear here.</p>')+'</section>'
+}
+function journey(){
+ const level=Math.min(5,earned.size+1),n=selected||level,p=pins[n-1]
+ return '<h1>My journey</h1><section class="map">'+trailMap(level,n,theme,'sun')+'<div class="card"><div class="label">Camelback Mountain · Level '+n+'</div><h2 style="margin-top:5px">'+p[1]+'</h2><p>'+(earned.has(n-1)?'Pin earned. ':'')+p[2]+'</p>'+(!earned.has(n-1)&&n<5?button(p[3],'Open '+({home:'Home',visits:'Visits',help:'Help'})[p[3]],true):'')+'</div></section>'+
+ '<div class="themes">'+['Dawn','Sunset','Stars'].map(t=>'<button data-act="'+t+'" aria-pressed="'+(theme===t.toLowerCase())+'">'+t+'</button>').join('')+'</div>'+
+ '<section class="card"><div class="line"><h2>My pins</h2><span class="chip">'+earned.size+' of 5</span></div><div class="pins pad">'+pins.map((p,i)=>'<button aria-label="'+p[1]+(earned.has(i)?', earned':', locked')+'" data-act="pin'+i+'">'+trailMedal(p[0],62,earned.has(i))+'</button>').join('')+'</div><p class="sub pad">Tap a pin to explore it. You can take breaks without losing progress.</p></section>'
+}
+const pages={home,visits,journey,help}
+function render(){
+ const prior=document.activeElement?.dataset?.act
+ screenEl.innerHTML=pages[page]()
+ nav.innerHTML=Object.keys(pages).map(k=>'<button data-act="'+k+'" '+(k===page?'aria-current="page"':'')+'>'+icon(k)+k[0].toUpperCase()+k.slice(1)+(k==='help'&&rows.some(r=>r.replied&&!r.read)?'<i></i>':'')+'</button>').join('')
+ if(prior&&!modal.open)document.querySelector('[data-act="'+prior+'"]')?.focus({preventScroll:true})
+}
+function show(t,body){
+ modal.innerHTML='<div class="line"><h2 id="heading">'+t+'</h2><button class="close" data-act="close" aria-label="Close">'+icon('close')+'</button></div>'+body
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function review(k){
+ const t=topics[k]
+ show('Review request','<p>John Doe · '+visit+'</p><div class="callout row pad">'+icon(k)+'<b>'+t[0]+'</b></div><p class="pad">This demo simulates the firm’s reply. Nothing leaves this page.</p>'+button('send'+k,'Send demo request')+button('close','Cancel',true))
+}
+function detail(r,opened=false){
+ current=r
+ const t=topics[r.kind]
+ if(r.replied&&opened){r.read=true;award(3);render()}
+ show(t[0],'<p class="label">John Doe · Demo</p><div role="status" class="callout pad"><b>'+(r.replied?'Sample reply from the firm':'Demo request sent')+'</b><p>'+(r.replied?t[2]:'Preparing your sample reply…')+'</p></div><p class="sub pad">'+t[3]+' This is a simulation.</p>'+(r.replied?button('read','Got it')+(r.kind==='ride'?button('need','I still need help',true):'')+button('again','Try another request',true):button('close','Back to inbox',true)))
+}
+function go(k){if(modal.open)modal.close();page=k;selected=0;render();screenEl.focus({preventScroll:true});window.scrollTo(0,0)}
+modal.addEventListener('close',()=>{current=null})
+document.addEventListener('change',e=>{
+ if(e.target.type!=='checkbox')return
+ let k=+e.target.value
+ if(e.target.checked){checks.add(k);award(1)}else checks.delete(k)
+ render();screenEl.querySelector('input[value="'+k+'"]').focus({preventScroll:true})
+})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ const a=b.dataset.act||''
+ if(Object.hasOwn(pages,a))return go(a)
+ if(a==='join')return show('Join the test','<p>Sign up with a first name or nickname. Alec will see what you enter and the time you submit it. Your demo choices stay here.</p><p class="sub pad">A short Google Form opens in a new tab. Please leave out personal, medical and case details. You can also explore without signing up.</p><a class="btn joinlink" href="https://docs.google.com/forms/d/e/1FAIpQLSewkXTkMnNbW4yaRRcheZJtR1aW5LMjGBCdyU3WMfRnaMLyGQ/viewform?usp=header" target="_blank" rel="noreferrer noopener">Open signup form</a>'+button('close','Keep exploring',true))
+ if(a==='need'){if(!current)return;current.read=true;award(3);current.needs=true;current=null;render();return show('Ride still needed','<p>John still needs transportation. In a real situation, he could call the firm to discuss options.</p><p class="sub pad">No one was contacted. This is a demo.</p>'+button('askcall','Try a callback request')+button('close','Done',true))}
+ if(a==='reset')return show('Start over?','<p>This clears your sample replies, choices and pins.</p>'+button('clear','Reset demo')+button('close','Cancel',true))
+ if(a==='clear')return location.reload()
+ if(a==='close')return modal.close()
+ if(a.startsWith('mood')){mood=+a.slice(4);award(0);document.querySelector('#live').textContent=tips[mood];return render()}
+ if(a.startsWith('ask')){current=null;return review(a.slice(3))}
+ if(a.startsWith('send')){
+  if(!modal.open||b.disabled)return; b.disabled=true
+  const r={id:rows.length,kind:a.slice(4),replied:false,read:false}
+  rows.unshift(r);award(2);render();detail(r)
+  setTimeout(()=>{r.replied=true;render();if(modal.open&&current===r)detail(r);document.querySelector('#live').textContent='A sample reply arrived in Help.'},1750)
+  return
+ }
+ if(a.startsWith('view'))return detail(rows.find(r=>r.id===+a.slice(4)),true)
+ if(a==='read'||a==='again'){if(current){current.read=true;award(3)}modal.close();if(a==='again')go('help');else render();return}
+ if(b.dataset.stop){selected=+b.dataset.stop;render();document.querySelector('[data-stop="'+selected+'"]').focus({preventScroll:true});return}
+ if(a.startsWith('pin')){const i=+a.slice(3);return show(pins[i][1],'<div style="text-align:center">'+trailMedal(pins[i][0],112,earned.has(i))+'</div><p><b>'+(earned.has(i)?'Earned':'How to earn it')+'</b></p><p>'+pins[i][2]+'</p>'+button('close','Done'))}
+ if(['Dawn','Sunset','Stars'].includes(a)){theme=a.toLowerCase();render()}
+})
+render()
+
+</script>
+</body>
+</html>
